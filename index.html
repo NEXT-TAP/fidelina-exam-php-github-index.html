@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ar-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fhem TP PHP</title>
+<meta name="claude:search" content="Interactive study page in Moroccan Darija explaining a PHP and MySQL CRUD exercise. Click through how login, list, add, edit and delete requests travel between browser, PHP and database, then practise with fill-in-the-blank code, exam questions and three small animated games: pick the right file, put code lines in order, and defend the database from a hacker. Light page, works on a phone.">
+<style>
+:root{color-scheme:light;--ink:#1d2433;--soft:#5b6478;--line:#d9dee8;--bg:#f5f6f2;--card:#fff;--nav:#e8590c;--php:#5f3dc4;--sql:#0b7a5b;--ok:#0b7a5b;--no:#c92a2a;--code:#1b2030}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Segoe UI",system-ui,sans-serif}
+main{max-width:860px;margin:auto;padding:28px 18px 80px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}h2{font-size:25px;margin:54px 0 6px;line-height:1.3}h3{font-size:18px;margin:0 0 4px}
+p{margin:8px 0}.soft{color:var(--soft)}
+nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:5;overflow-x:auto;white-space:nowrap;padding:10px 18px}
+nav a{color:var(--ink);text-decoration:none;font-size:15px;margin-right:18px}nav a:hover{text-decoration:underline}
+code{font-family:Consolas,monospace;font-size:.92em;background:#e9ebf2;border-radius:4px;padding:1px 5px;overflow-wrap:anywhere}
+pre{background:var(--code);color:#e8ebf5;border-radius:8px;padding:14px 16px;margin:10px 0;font:15px/1.6 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:9px 15px;min-height:44px}
+button:hover{border-color:var(--ink)}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #74a9ff;outline-offset:2px}
+.main{background:var(--ink);color:#fff;border-color:var(--ink)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:14px 0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.tabs .on{background:var(--ink);color:#fff}
+.stage{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0 30px}
+.act{border:2px solid var(--line);border-radius:12px;text-align:center;padding:14px 6px;background:#fff;transition:.3s}
+.act b{display:block;font-size:18px}.act span{font-size:14px;color:var(--soft)}
+.act.on{color:#fff}.act.on span{color:#fff}.act.on:nth-child(1){background:var(--nav);border-color:var(--nav)}.act.on:nth-child(2){background:var(--php);border-color:var(--php)}.act.on:nth-child(3){background:var(--sql);border-color:var(--sql)}
+#pk{position:absolute;bottom:-20px;width:18px;height:18px;border-radius:50%;background:var(--ink);left:16.6%;margin-left:-9px;transition:left .55s ease}
+#say{min-height:76px;font-size:19px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+details{background:#fff;border:1px solid var(--line);border-radius:10px;margin:10px 0;padding:0 16px}summary{cursor:pointer;padding:13px 0;font-weight:600}details[open]{padding-bottom:12px}
+.fill{line-height:2.3}.fill input{font:15px Consolas,monospace;background:#fff;color:#111;border:2px solid #8b93ad;border-radius:5px;padding:3px 7px;max-width:100%}.fill input.ok{border-color:#40c997;background:#d3f9e4}.fill input.no{border-color:#ff8787;background:#ffe3e3}
+.big{font-size:20px;font-weight:600;margin:0 0 14px}
+.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;perspective:700px;align-items:start}#ft code{overflow-wrap:normal}
+.doors button{padding:0 0 8px;border:0;background:none;font:600 14px Consolas,monospace;overflow-wrap:anywhere}
+.doors i{display:block;height:120px;margin:0 auto 8px;max-width:104px;background:#ffd8a8;border:5px solid var(--ink);border-bottom-width:0;border-radius:8px 8px 0 0}
+.doors i::before{content:"";display:block;height:100%;background:radial-gradient(circle at 84% 55%,#ffd43b 0 5px,#0000 6px) var(--nav);transform-origin:left;transition:transform .5s}
+.doors .open i::before{transform:rotateY(-105deg)}.doors .shut{animation:shake .4s}.doors button:hover i{border-color:var(--nav)}
+.road{position:relative;height:92px;background:linear-gradient(#0000 72px,#ced4da 72px)}
+#man{position:absolute;bottom:14px;left:50%;width:58px;margin-left:-29px;transition:left .6s ease}
+#man .l{transform-origin:28px 46px}#man.go .l{animation:leg .25s infinite alternate}#man.go .r{animation-direction:alternate-reverse}
+.fb{min-height:54px}.good{color:var(--ok)}.bad{color:var(--no)}
+.lines button{display:block;width:100%;text-align:left;font:15px/1.5 Consolas,monospace;margin:7px 0;overflow-wrap:anywhere}
+.lines .no{animation:shake .4s;border-color:var(--no);background:#ffe3e3}
+#oc{min-height:60px}#oc div{animation:drop .35s ease-out}
+.field{position:relative;height:170px;border-radius:10px;overflow:hidden;background:linear-gradient(#2b2150 0 130px,#5f3dc4 130px)}
+.field svg{position:absolute;bottom:22px}#hk{left:0;width:84px}#db{right:14px;width:92px}
+#hk.fly{transition:transform .7s ease-in,opacity .7s;transform:translate(-160px,-110px) rotate(-320deg);opacity:0}
+#sh{opacity:0;transform-origin:50% 50%}#db.safe #sh{animation:shield .8s}#db.hit{animation:shake .45s}
+#tm{height:8px;border-radius:4px;background:#e9ebf2;margin:10px 0;overflow:hidden}#tm b{display:block;height:100%;width:100%;background:var(--nav);transform-origin:left}
+.opts button{display:block;width:100%;text-align:left;margin:8px 0;font:15px/1.5 Consolas,monospace;overflow-wrap:anywhere}.opts .ok{background:#d3f9e4;border-color:var(--ok)}.opts .no{background:#ffe3e3;border-color:var(--no)}
+.hud{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin-bottom:10px}.hud label{min-height:44px;display:flex;align-items:center;gap:7px;cursor:pointer}.hud input{width:20px;height:20px}
+[hidden]{display:none!important}
+@keyframes shake{25%{transform:translateX(-7px)}50%{transform:translateX(7px)}75%{transform:translateX(-4px)}}
+@keyframes leg{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
+@keyframes drop{from{transform:translateY(34px);opacity:0}}
+@keyframes shield{20%{opacity:1;transform:scale(1.12)}80%{opacity:1;transform:scale(1)}}
+@media(max-width:560px){.doors{gap:6px}.doors button{font-size:12px}body{font-size:16px}h1{font-size:28px}.act b{font-size:15px}.act span{font-size:12px}#say{min-height:110px}.stage{gap:6px}}
+@media(prefers-reduced-motion:reduce){*,*::before{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav><a href="#fikra">1. L fikra</a><a href="#sim">2. Chouf kifach khddam</a><a href="#files">3. La3ba: l milaffat</a><a href="#code">4. L code</a><a href="#fill">5. Kemmel l code</a><a href="#bugs">6. Ghalatat</a><a href="#oral">7. As2ila</a><a href="#quiz">8. La3ba: 7mi la base</a></nav>
+<main>
+<h1>Fhem TP dyal «Gestion des personnes»</h1>
+<p class="soft">Bla ma t3ref PHP. Mchi b tartib, w ma t7fedch kolchi: fhem ch7al mn mra ghadi t3awed nafs l fikra.</p>
+
+<h2 id="fikra">1. L fikra kamla</h2>
+<p>L TP howa site fih liste dyal nas. T9der <b>tzid</b>, <b>tbeddel</b>, <b>tmse7</b>, w <b>tchouf</b>. Hadchi smiyto <b>CRUD</b>: Create, Read, Update, Delete. Khassek tdir login 9bel.</p>
+<p>T-khayyel restaurant:</p>
+<table>
+<tr><td><b style="color:var(--nav)">Navigateur</b></td><td>L klyan. Kaychouf l page w kayklik. Ma kay3ref walo 3la l base.</td></tr>
+<tr><td><b style="color:var(--php)">PHP</b></td><td>Serveur. Kayakhod talab, kayt2akked menno, w kayjib l jawab.</td></tr>
+<tr><td><b style="color:var(--sql)">MySQL</b></td><td>L makhzen. Fih les tables: <code>personnes</code> w <code>utilisateurs</code>.</td></tr>
+</table>
+<p>Dima nafs triq: <b>Navigateur → PHP → MySQL → PHP → Navigateur</b>.</p>
+
+<h2 id="sim">2. Chouf kifach khddam</h2>
+<p>Khtar chi 7aja, w klik «Li mn b3d». L kora l ke7la katwerrik fin wsel talab.</p>
+<div class="tabs" id="tabs"></div>
+<div class="box">
+<div class="stage"><div class="act"><b>Navigateur</b><span>l klyan</span></div><div class="act"><b>PHP</b><span id="file">serveur</span></div><div class="act"><b>MySQL</b><span>l makhzen</span></div><i id="pk"></i></div>
+<p id="say" aria-live="polite"></p><pre id="ln"></pre>
+<div class="row"><button id="prev">Li 9bel</button><button id="next" class="main">Li mn b3d</button><button id="auto">Khddem bo7do</button><span id="cnt" class="soft"></span></div>
+</div>
+
+<h2 id="files">3. La3ba: ina fichier?</h2>
+<p>Klyan kaytleb chi 7aja. Klik 3la l bab dyal l fichier li kaydir had l khedma. Kol fichier l9itih kaytzad f tableau lte7t.</p>
+<div class="box"><p class="big" id="gq"></p><div class="doors" id="gd"></div>
+<div class="road"><svg id="man" viewBox="0 0 58 78" aria-hidden="true"><path class="l" d="M25 46v28h-7" fill="none" stroke="#1d2433" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path class="l r" d="M32 46v28h7" fill="none" stroke="#343a4d" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><rect x="16" y="22" width="25" height="28" rx="8" fill="#0b7a5b"/><circle cx="28" cy="12" r="10" fill="#c68642"/><path d="M17 10a11 11 0 0 1 22 0h5v3H17z" fill="#e8590c"/><rect x="33" y="28" width="22" height="18" rx="2" fill="#ffc078" stroke="#1d2433" stroke-width="2"/><path d="M44 28v18" stroke="#1d2433" stroke-width="2"/></svg></div>
+<p class="fb" id="gf" aria-live="polite"></p><div class="row"><button class="main" id="gn" hidden>Li mn b3d</button><button id="ga">Werrini tableau kamel</button><span class="soft" id="gc"></span></div></div>
+<table id="ft"></table>
+
+<h2 id="code">4. L code li khassek tfhem</h2>
+<p>Had 10 dyal l 7wayj kay3awdo f TP kamel. Ila fhemtihom, fhemti TP.</p>
+<div id="cd"></div>
+
+<h2 id="fill">5. Kemmel l code</h2>
+<p>Kteb li na9es w klik «Chouf». F l exam ghadi ytelbo mennek tkteb, donc hadi ahamm partie.</p>
+<div id="fl"></div>
+
+<h3 style="margin-top:34px">La3ba: retteb l code</h3>
+<p>L stora mkhelltin. Klik 3lihom b tartib s7i7, mn lowel l lekher.</p>
+<div class="box"><p class="big" id="ot"></p><pre id="oc"></pre><div class="lines" id="ol"></div><p class="fb" id="of" aria-live="polite"></p><button class="main" id="on" hidden>L code li mn b3d</button></div>
+
+<h2 id="bugs">6. Ghalatat kaynin f had TP</h2>
+<p>Ila l prof sowlek «chno na9es?» wla «améliorez», hado jawabat 9wiyin.</p>
+<div class="box"><h3>User 3adi y9der yzid w ymse7</h3>
+<p>L boutonat mkhebbyin 3lih f <code>liste.php</code>, walakin ila kteb <code>ajouter.php</code> f l URL ghadi ydkhol. <code>ajouter.php</code>, <code>modifier.php</code> w <code>supprimer.php</code> kaychoufo ghir wach dar login, machi wach admin. L fonction <code>adminSeulement()</code> kayna f config walakin 7ta wa7ed ma kay3eyyet 3liha.</p>
+<h3>W 7ta <code>isAdmin()</code> ghalta</h3>
+<p>Kat9elleb 3la <code>$_SESSION['user']['role']</code>, walakin login kay7ett role f <code>$_SESSION['role']</code>. L isla7:</p>
+<pre>// config.php
+function isAdmin() {
+    return ($_SESSION['role'] ?? null) === 'admin';
+}
+
+// f ajouter, modifier, supprimer : mn b3d exigerConnexion();
+adminSeulement();</pre></div>
+<div class="box"><h3>L validation na9sa</h3><p><code>donnees()</code> kat2akked ghir mn <code>nom</code> w <code>sexe</code>. Email ma kayt vérifiach f PHP. <code>required</code> f HTML ma kafich, 7it y9der yt7eyyed mn navigateur.</p><pre>filter_var($d['email'], FILTER_VALIDATE_EMAIL)</pre></div>
+<div class="box"><h3>7wayj sghar</h3><p>Chart.js mcharji 3 dyal lmrrat f <code>liste.php</code>, mra wa7da kafya. W <code>&lt;button&gt;&lt;a&gt;Annuler&lt;/a&gt;&lt;/button&gt;</code> machi HTML s7i7: khassha tkoun ghir lien.</p></div>
+
+<h2 id="oral">7. As2ila dyal l prof</h2>
+<p>Jaweb b sout 3ali 9bel ma t7ell. L jawab b français bach tktbo f l exam.</p>
+<div id="or"></div>
+
+<h2 id="quiz">8. La3ba: 7mi la base</h2>
+<p>L hacker jay l MySQL. Khtar l code li kay7ebso 9bel ma ywsel. 3ndek 3 dyal l7ayat. Li ghlatti fih kayrje3 lik f lekher.</p>
+<div class="box"><div class="hud"><b id="hl"></b><span id="hs"></span><span class="soft" id="hb"></span><label><input type="checkbox" id="hz">Bla wa9t</label></div>
+<div class="field"><svg id="hk" viewBox="0 0 84 100" aria-hidden="true"><path d="M10 98c0-34 10-48 32-48s32 14 32 48z" fill="#141824"/><path d="M20 40C20 14 30 4 42 4s22 10 22 36c0 12-10 18-22 18S20 52 20 40z" fill="#1d2433"/><ellipse cx="42" cy="36" rx="14" ry="15" fill="#05070c"/><path d="M33 33l7 3-7 2zM51 33l-7 3 7 2z" fill="#ff6b6b"/><rect x="18" y="66" width="48" height="28" rx="3" fill="#868e96"/><path d="M34 76l-6 5 6 5M50 76l6 5-6 5" fill="none" stroke="#fff" stroke-width="3"/></svg>
+<svg id="db" viewBox="0 0 92 110" aria-hidden="true"><path d="M16 26v62c0 8 13 14 30 14s30-6 30-14V26" fill="#20c997"/><path d="M16 47c0 8 13 14 30 14s30-6 30-14M16 68c0 8 13 14 30 14s30-6 30-14" fill="none" stroke="#0b7a5b" stroke-width="4"/><ellipse cx="46" cy="26" rx="30" ry="13" fill="#96f2d7"/><path id="sh" d="M46 8l34 12v30c0 26-16 42-34 50C28 92 12 76 12 50V20z" fill="#ffd43bcc" stroke="#fff" stroke-width="4"/></svg></div>
+<div id="tm"><b></b></div><p class="big" id="hq"></p><div class="opts" id="ho"></div><p class="fb" id="hf" aria-live="polite"></p><button class="main" id="hn">Bda la3ba</button></div>
+</main>
+<script>
+const $=i=>document.getElementById(i),el=(t,p={},...c)=>{const e=Object.assign(document.createElement(t),p);e.append(...c);return e};
+// [actor 0 nav 1 php 2 sql, file, text, code]
+const SIM={
+"Login":[
+[0,"login.php","Kat3emmer email w mot de passe, w katklik «Se connecter». L form kaysift b POST.",'<form method="post">'],
+[1,"login.php","PHP kaysewwel: wach had talab ja mn form (POST)? Iyeh, donc nkemmel.","if ($_SERVER['REQUEST_METHOD'] === 'POST')"],
+[2,"login.php","MySQL kay9elleb 3la user b had l email, w khasso ykoun actif.","SELECT * FROM utilisateurs WHERE email=:X AND actif=1 LIMIT 1"],
+[1,"login.php","PHP kay9aren l mot de passe li ktebti m3a l hash li f l base.","password_verify($_POST['password'], $u['mot_de_passe'])"],
+[1,"login.php","S7i7: kay7ett l ma3lomat f session, b7al bracelet dyal hotel. Mn daba kol page 3arfa chkoun nta.","$_SESSION = ['connecte'=>true, 'user'=>$u['nom'], 'role'=>$u['role'], ...];"],
+[0,"login.php","PHP kaygoul l navigateur: sir l liste.php.","header('Location: liste.php'); exit;"]],
+"Chouf l liste":[
+[0,"liste.php","Kat7ell liste.php.","GET liste.php"],
+[1,"liste.php","L 3essas: wach dayer login? Ila la, sir l login.php.","exigerConnexion();"],
+[2,"liste.php","MySQL kayrjje3 ga3 nas, l jdid howa lowel.","SELECT * FROM personnes ORDER BY id DESC"],
+[1,"liste.php","PHP kaydour 3lihom wa7ed b wa7ed, w kol wa7ed kaywelli ster f tableau.","<?php foreach ($personnes as $row): ?>"],
+[0,"liste.php","Navigateur kaychouf ghir HTML. L code PHP 3emmro ma kaybanlo.","<td><?= h($row['nom']) ?></td>"]],
+"Ajouter":[
+[0,"ajouter.php","Kat3emmer l form w katklik «Enregistrer».",'<input name="nom" required>'],
+[1,"ajouter.php","PHP kayt2akked belli l form jaya mn site dyalna (jeton CSRF).","verifierCsrf();"],
+[1,"config.php","Kayjme3 l champs mn $_POST w kaychouf wach s7a7.","[$posted, $ok] = donnees();"],
+[2,"ajouter.php","MySQL kayzid ster jdid. Kol ? katakhod 9ima b tartib.","INSERT INTO personnes(nom,sexe,...) VALUES(?,?,...)"],
+[0,"ajouter.php","Rje3 l liste. L chakhs jdid kayban lfou9.","header('Location: liste.php'); exit;"]],
+"Modifier":[
+[0,"modifier.php","Katklik «Modifier». L id kaymchi f l URL.","modifier.php?id=3"],
+[1,"modifier.php","PHP kayakhod l id w kayt2akked belli howa ra9m.","filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT)"],
+[2,"modifier.php","MySQL kayjib had l chakhs bo7do.","SELECT * FROM personnes WHERE id=?"],
+[0,"modifier.php","L form katban 3amra b l ma3lomat l 9dam. Katbeddel w katklik «Enregistrer».","value=\"<?= h($d['nom']) ?>\""],
+[2,"modifier.php","MySQL kaybeddel ghir had ster, 7it kayna WHERE id.","UPDATE personnes SET nom=?, prenom=?, ... WHERE id=?"],
+[0,"modifier.php","Rje3 l liste.","header('Location: liste.php'); exit;"]],
+"Supprimer":[
+[0,"liste.php","Katklik «Supprimer». JavaScript kaysewlek wach met2akked.","onsubmit=\"return confirm('Supprimer cette personne ?')\""],
+[1,"supprimer.php","PHP kay9bel ghir POST. Ila ja chi lien 3adi (GET), kayrefdo b erreur 405.","if ($_SERVER['REQUEST_METHOD'] !== 'POST') { http_response_code(405); exit; }"],
+[1,"supprimer.php","Kayt2akked mn CSRF w mn l id.","verifierCsrf();  $id = filter_input(INPUT_POST, 'id', FILTER_VALIDATE_INT);"],
+[2,"supprimer.php","MySQL kaymse7 had ster. Bla WHERE kan ghadi ymse7 kolchi!","DELETE FROM personnes WHERE id=?"],
+[0,"supprimer.php","Rje3 l liste.","header('Location: liste.php'); exit;"]]};
+let cur="Login",st=0,tm=null;
+function show(){const L=SIM[cur],[a,f,t,c]=L[st];document.querySelectorAll('.act').forEach((e,i)=>e.classList.toggle('on',i===a));$('pk').style.left=(16.66+33.33*a)+'%';$('file').textContent=f;$('say').textContent=t;$('ln').textContent=c;$('cnt').textContent=(st+1)+' / '+L.length;$('prev').disabled=!st;$('next').disabled=st===L.length-1;[...$('tabs').children].forEach(b=>b.classList.toggle('on',b.textContent===cur))}
+function stop(){clearInterval(tm);tm=null;$('auto').textContent='Khddem bo7do'}
+Object.keys(SIM).forEach(k=>$('tabs').append(el('button',{textContent:k,onclick(){stop();cur=k;st=0;show()}})));
+$('next').onclick=()=>{stop();st++;show()};$('prev').onclick=()=>{stop();st--;show()};
+$('auto').onclick=()=>{if(tm)return stop();if(st===SIM[cur].length-1)st=0;show();$('auto').textContent='We99ef';tm=setInterval(()=>{if(st<SIM[cur].length-1){st++;show()}if(st===SIM[cur].length-1)stop()},4200)};show();
+
+const FT=[["config.php","L koffre: connexion l base + les fonctions li kaysta3mlo l khrin. Kol page fiha require 'config.php'."],["login.php","Dkhoul b email w mot de passe."],["registre.php","Compte jdid. Lowel kaywelli admin, li mn b3do user."],["logout.php","Khrouj: kaymse7 session."],["index.php","Ghir kaysift l liste.php."],["liste.php","Tableau dyal nas + 3 graphiques (sexe, ville, departement). [R]"],["ajouter.php","Form + INSERT. [C]"],["modifier.php","Form 3amra + UPDATE. [U]"],["supprimer.php","DELETE, bla page. [D]"],["database.sql","Kaysayeb la base w les 2 tables."],["style.css, style_login.css","L alwan w chkel. Ma fihom walo dyal PHP."]];
+const mix=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a},fb=(e,ok,s)=>{e.className='fb '+(ok?'good':'bad');e.textContent=s},wait=f=>setTimeout(f,matchMedia('(prefers-reduced-motion:reduce)').matches?0:620);
+{ // la3ba 1: bab dyal kol fichier
+const R=[["liste.php","Bghit nchouf ga3 nas."],["login.php","3ndi compte, bghit ndkhol."],["registre.php","Ma 3ndich compte, bghit nsayeb wa7ed."],["logout.php","Salit, bghit nkhrej."],["ajouter.php","Bghit nzid Sara."],["modifier.php","Karim beddel numéro dyalo."],["supprimer.php","Bghit nmse7 Amine."],["config.php","Beddelt l mot de passe dyal MySQL. Fin nbeddlo f l code?"],["database.sql","PC jdid: khass nsayeb la base w les tables."],["style.css","Bghit nbeddel loun dyal les boutons."],["index.php","Ma ktebt 7ta fichier f l URL. Chkoun kaysiftni l liste.php?"]];
+let L=mix(R),n=0,busy=false;const seen=new Set(),info=f=>FT.find(r=>r[0].startsWith(f)),add=f=>{if(seen.has(f))return;seen.add(f);const r=info(f);$('ft').append(el('tr',{},el('td',{},el('code',{textContent:r[0]})),el('td',{textContent:r[1]})))};
+const draw=()=>{busy=false;$('gn').hidden=true;$('gf').textContent='';$('man').style.left='50%';$('gc').textContent=(n+1)+' / '+L.length;const[f,q]=L[n];$('gq').textContent='«'+q+'»';
+$('gd').replaceChildren(...mix([f,...mix(R.map(r=>r[0]).filter(x=>x!==f)).slice(0,2)]).map((x,i)=>el('button',{onclick(){if(busy)return;busy=true;this.classList.remove('shut');$('man').style.left=(16.66+33.33*i)+'%';$('man').classList.add('go');wait(()=>{$('man').classList.remove('go');if(x===f){this.classList.add('open');add(f);fb($('gf'),1,'S7i7. '+info(f)[1]);$('gn').textContent=n===L.length-1?'3awed la3ba':'Li mn b3d';$('gn').hidden=false}else{busy=false;this.classList.add('shut');fb($('gf'),0,'La. '+x+': '+info(x)[1])}})}},el('i'),x)))};
+$('gn').onclick=()=>{if(++n===L.length){n=0;L=mix(R)}draw()};$('ga').onclick=()=>R.forEach(r=>add(r[0]));draw()}
+
+[["Variable w tableau","$nom = 'Sara';\n$d = ['nom' => 'Sara', 'ville' => 'fes'];\necho $d['nom'];   // Sara","Variable dima bdat b $. Tableau associatif b7al placard: kol tiroir 3ando smiya. echo katketeb f l page. <?= ... ?> hiya echo mkhtasra."],
+["Connexion (PDO)","$pdo = new PDO('mysql:host=localhost;dbname=gestion_personnes_202;charset=utf8mb4', 'root', 'motdepasse');","PDO howa telephone li PHP kayhder bih m3a MySQL. Khass: host, smiyat la base, user, mot de passe. try / catch: ila ma khdemch, 3ti message bla ma tban l erreur."],
+["$_GET, $_POST, $_SESSION","$_GET['id']         // mn l URL : ?id=3\n$_POST['nom']       // mn form method=\"post\"\n$_SESSION['role']   // mkhzoun f serveur, kayb9a mn page l page","GET kayban f l URL. POST ma kaybanch f l URL. Session khassha session_start() f lowel dyal kol page."],
+["Requête préparée: prepare + execute","$s = $pdo->prepare('SELECT * FROM personnes WHERE id=?');\n$s->execute([$id]);\n$d = $s->fetch();","L ? blassa khawya. L 9ima katji men b3d, bo7dha. Hakka chi wa7ed ma y9derch ydkhel SQL dyalo (injection SQL). :X nafs l fikra, ghir b smiya."],
+["fetch / fetchAll","$s->fetch();      // ster wa7ed\n$s->fetchAll();   // ga3 stora","Modifier kayjib wa7ed: fetch. Liste katjib kolchi: fetchAll."],
+["foreach","foreach ($personnes as $row) {\n    echo $row['nom'];\n}","Dour 3la kol chakhs. F kol dora, $row howa chakhs wa7ed."],
+["h() = htmlspecialchars","<?= h($row['nom']) ?>","Ila chi wa7ed kteb <script> f smiya, h() katrje3ha ktaba 3adiya. Kat7mi mn XSS."],
+["CSRF","<input type=\"hidden\" name=\"csrf\" value=\"<?= h(csrf()) ?>\">\n...\nverifierCsrf();","Code serri f l form w f session. Ila ma tchabhouch: 403. Kaymne3 site akhor ysift form b smiytek."],
+["Mot de passe","password_hash($mdp, PASSWORD_DEFAULT)   // f registre\npassword_verify($mdp, $hash)            // f login","F la base ma kayt7ettch l mot de passe, ghir hash. Mn l hash ma kayrje3ch l mot de passe, ghir kayt9aren."],
+["header + exit","header('Location: liste.php');\nexit;","Sir l page akhra. exit darouriya: blaha l code li te7t kaykemmel."]
+].forEach(([t,c,x],i)=>$('cd').append(el('details',{open:i===0},el('summary',{textContent:(i+1)+'. '+t}),el('pre',{textContent:c}),el('p',{textContent:x}))));
+
+// {a|b} = blank, a and b accepted
+[["Protéger une page","{session_start}();\nrequire '{config.php}';\nexigerConnexion();"],
+["Ajouter","$s = $pdo->{prepare}('INSERT {INTO} personnes(nom,sexe) {VALUES}(?,?)');\n$s->{execute}([$d['nom'], $d['sexe']]);\nheader('{Location}: liste.php');\n{exit|die};"],
+["Modifier","$s = $pdo->prepare('{UPDATE} personnes {SET} nom=? {WHERE} id=?');\n$s->execute([$d['nom'], {$id}]);"],
+["Supprimer","$s = $pdo->prepare('{DELETE} FROM personnes WHERE {id}=?');\n$s->execute([$id]);"],
+["Afficher la liste","$personnes = $pdo->query('{SELECT} * FROM personnes')->{fetchAll}();\n{foreach} ($personnes {as} $row) {\n    echo h($row['nom']);\n}"],
+["Login","if ($u && {password_verify}($_POST['password'], $u['mot_de_passe'])) {\n    {$_SESSION}['connecte'] = true;\n}"]
+].forEach(([t,c])=>{const p=el('pre',{className:'fill'}),r=el('span',{className:'soft'}),I=[];c.split(/(\{[^{}\n]+\})/).forEach(s=>{if(/^\{[^{}\n]+\}$/.test(s)){const A=s.slice(1,-1).split('|'),i=el('input',{autocomplete:'off',spellcheck:false,ariaLabel:'kelma na9sa'});i.setAttribute('autocapitalize','off');i.size=Math.max(5,A[0].length);i.A=A;i.oninput=()=>i.className='';I.push(i);p.append(i)}else p.append(s)});
+$('fl').append(el('div',{className:'box'},el('h3',{textContent:t}),p,el('div',{className:'row'},el('button',{className:'main',textContent:'Chouf',onclick(){let n=0;I.forEach(i=>{const ok=i.A.some(a=>a.toLowerCase()===i.value.trim().toLowerCase());i.className=ok?'ok':'no';n+=ok});r.textContent=n+' / '+I.length+(n===I.length?' Mzyan!':'')}}),el('button',{textContent:'3tini l jawab',onclick(){I.forEach(i=>{i.value=i.A[0];i.className='ok'});r.textContent='9rah, mse7, w 3awed bo7dek.'}}),el('button',{textContent:'Mse7',onclick(){I.forEach(i=>{i.value='';i.className=''});r.textContent=''}}),r)))});
+
+// jawabat kayb9aw f had telephone
+const FI=[...document.querySelectorAll('#fl input')],keep=()=>{try{localStorage.setItem('tpphp',JSON.stringify(FI.map(i=>i.value)))}catch(e){}};
+FI.forEach((i,n)=>i.id='f'+n);try{(JSON.parse(localStorage.getItem('tpphp'))||[]).forEach((v,n)=>{if(FI[n])FI[n].value=v})}catch(e){}
+$('fl').addEventListener('input',keep);$('fl').addEventListener('click',keep);
+
+[["C'est quoi PDO ?","PDO est une interface PHP qui permet de se connecter à une base de données et d'exécuter des requêtes SQL."],["Pourquoi utiliser une requête préparée ?","Pour séparer le SQL des données de l'utilisateur et éviter les injections SQL."],["Différence entre GET et POST ?","GET envoie les données dans l'URL. POST les envoie dans le corps de la requête. On utilise POST pour ajouter, modifier ou supprimer."],["À quoi sert session_start() ?","Elle démarre ou reprend la session, pour garder des informations (utilisateur, rôle) d'une page à l'autre."],["Pourquoi password_hash() ?","Pour ne jamais stocker le mot de passe en clair. On le vérifie ensuite avec password_verify()."],["À quoi sert htmlspecialchars() ?","Elle transforme les caractères spéciaux HTML en texte, pour éviter les failles XSS."],["C'est quoi un jeton CSRF ?","Un code secret placé dans le formulaire et dans la session. Il prouve que la demande vient bien de notre site."],["Que fait exigerConnexion() ?","Si l'utilisateur n'est pas connecté, elle le redirige vers login.php et arrête le script."],["Comment le premier compte devient-il admin ?","registre.php compte les utilisateurs avec COUNT(*). Si le résultat est 0, le rôle est admin, sinon user."],["Que fait GROUP BY ville ?","Il regroupe les personnes par ville. Avec COUNT(*), on obtient le nombre de personnes dans chaque ville, pour le graphique."]].forEach(([q,a])=>$('or').append(el('details',{},el('summary',{textContent:q}),el('p',{textContent:a}))));
+
+{ // la3ba 2: tartib
+const P=[["Ajouter chi wa7ed",["$s = $pdo->prepare('INSERT INTO personnes(nom,sexe) VALUES(?,?)');","$s->execute([$d['nom'], $d['sexe']]);","header('Location: liste.php');","exit;"],"Wejjed, 3mmer, sir, we9ef."],["Afficher la liste",["$personnes = $pdo->query('SELECT * FROM personnes')->fetchAll();","foreach ($personnes as $row) {","    echo h($row['nom']);","}"],"Jib kolchi, dour 3lihom, ketteb b h()."],["Supprimer",["$id = filter_input(INPUT_POST, 'id', FILTER_VALIDATE_INT);","if (!$id) { exit('ID invalide'); }","$s = $pdo->prepare('DELETE FROM personnes WHERE id=?');","$s->execute([$id]);","header('Location: liste.php');"],"Khod l id, t2akked menno, 3ad mse7."],["Login",["$s = $pdo->prepare('SELECT * FROM utilisateurs WHERE email=?');","$s->execute([$_POST['email']]);","$u = $s->fetch();","if ($u && password_verify($_POST['password'], $u['mot_de_passe'])) {","    $_SESSION['connecte'] = true;","}"],"9elleb 3la user, jibo, 9aren l mot de passe, 3ad 7ell session."]];
+let n=0;const draw=()=>{const[t,C,w]=P[n];let k=0;$('ot').textContent=(n+1)+' / '+P.length+'. '+t;$('oc').textContent='';$('of').textContent='';$('on').hidden=true;
+$('ol').replaceChildren(...mix(C).map(c=>el('button',{textContent:c.trim(),onclick(){if(c===C[k]){k++;$('oc').append(el('div',{textContent:c}));this.remove();fb($('of'),1,k===C.length?'Kamel! '+w:'');if(k===C.length){$('on').textContent=n===P.length-1?'3awed mn lowel':'L code li mn b3d';$('on').hidden=false}}else{this.classList.remove('no');void this.offsetWidth;this.classList.add('no');fb($('of'),0,'Machi daba. Fekker chno khass ykoun 9bel.')}}})))};
+$('on').onclick=()=>{n=(n+1)%P.length;draw()};draw()}
+{ // la3ba 3: 7mi la base
+const A=[["Kteb f l input: ' OR 1=1 -- bach ydkhel SQL dyalo.","prepare() + execute()",["h($nom)","session_start()"],"Injection SQL: b prepare, l 9ima ma katwelli 3emmerha SQL."],
+["7ett <script> f blasset smiya, bach ykhdem 3nd li chaf l liste.","h($row['nom'])",["password_verify()","fetchAll()"],"XSS: h() katrje3 l balise ktaba 3adiya."],
+["Site akhor kaysift form b smiytek bla ma t3ref.","verifierCsrf()",["exit","h($nom)"],"CSRF: jeton serri kaybeyyen belli l form jaya mn site dyalna."],
+["7ell liste.php nichan bla ma ydir login.","exigerConnexion()",["verifierCsrf()","fetch()"],"Li ma dayerch login kaymchi l login.php."],
+["User 3adi kteb ajouter.php f l URL.","adminSeulement()",["exigerConnexion()","prepare()"],"exigerConnexion kaychouf ghir login. L role khasso adminSeulement(), w isAdmin() khassha tesle7 b7al f partie 6."],
+["Sre9 la base w bgha y9ra les mots de passe.","password_hash()",["password_verify()","htmlspecialchars()"],"F la base kayn ghir hash. password_verify kat9aren f login."],
+["Sift lien supprimer.php?id=3 bach l klik ymse7.","if ($_SERVER['REQUEST_METHOD'] !== 'POST') exit;",["header('Location: liste.php');","session_destroy();"],"Lien howa GET. L mess7 khasso ykoun ghir b POST."],
+["Kteb modifier.php?id=abc f l URL.","FILTER_VALIDATE_INT",["FILTER_VALIDATE_EMAIL","mb_strlen()"],"L id khasso ykoun ra9m, sinon ID invalide."],
+["Requête DELETE FROM personnes ghadi tmse7 kolchi!","WHERE id=?",["ORDER BY id","GROUP BY id"],"WHERE kay7edded ina ster."],
+["Dar redirection, walakin l code li te7t ba9i khddam.","exit;",["fetch();","echo;"],"Dima exit moura header('Location: ...')."],
+["Kteb «salam» f blasset l email, bla navigateur.","FILTER_VALIDATE_EMAIL",["required f HTML","type=\"email\" f HTML"],"HTML y9der yt7eyyed. L vérification khassha tkoun f PHP."],
+["$_SESSION khawya f kol page, 7ta wa7ed ma m3rouf.","session_start()",["session_destroy()","fetchAll()"],"session_start() f lowel dyal kol page."]];
+const T=25;let q=[],life=3,won=0,cur=null,left=0,on=false,last=0,best=0;try{best=+localStorage.getItem('tpgame')||0}catch(e){}
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;$('hz').checked=calm;
+const hud=()=>{$('hl').textContent='7ayat: '+life+' / 3';$('hs').textContent='7bessti: '+won+' / '+A.length;$('hb').textContent=best?'A7sen natija: '+best:''};
+const place=p=>{const w=$('hk').parentNode.clientWidth;$('hk').style.left=p*Math.max(0,w-190)+'px';$('tm').firstChild.style.transform='scaleX('+(1-p)+')'};
+const end=(ok,b)=>{on=false;[...$('ho').children].forEach(e=>{e.disabled=true;if(e.textContent===cur[1])e.className='ok'});if(b&&!ok)b.className='no';
+if(ok){won++;$('hk').classList.add('fly');$('db').classList.add('safe')}else{life--;q.push(cur);place(1);$('db').classList.add('hit')}
+fb($('hf'),ok,(ok?'7bessti! ':b?'La. ':'Sala l wa9t. ')+cur[3]);let m='Li mn b3d';if(!life||!q.length){if(won>best){best=won;try{localStorage.setItem('tpgame',best)}catch(e){}}$('hf').textContent+=life?' Rbe7ti: la base me7miya!':' Salaw l7ayat. 3awed, daba 3refti kter.';m='3awed la3ba';cur=null}
+hud();$('hn').textContent=m;$('hn').hidden=false};
+const tick=t=>{if(!on)return;if(!$('hz').checked)left-=Math.min(.1,(t-last)/1000);last=t;place(1-Math.max(0,left)/T);if(left<=0)return end(false);requestAnimationFrame(tick)};
+$('hn').onclick=()=>{if(!cur){q=mix(A);life=3;won=0}cur=q.shift();$('hk').classList.remove('fly');$('db').classList.remove('safe','hit');$('hn').hidden=true;$('hf').textContent='';$('hq').textContent=cur[0];hud();
+$('ho').replaceChildren(...mix([cur[1],...cur[2]]).map(o=>el('button',{textContent:o,onclick(){if(on)end(o===cur[1],this)}})));left=T;on=true;last=performance.now();place(0);requestAnimationFrame(tick)};
+hud();place(0)}
+</script>
+</body>
+</html>
